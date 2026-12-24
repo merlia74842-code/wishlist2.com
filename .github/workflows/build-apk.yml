@@ -8,16 +8,6 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntuname: Build Offline APK
-
-on:
-  workflow_dispatch:
-  push:
-    tags:
-      - "v*"
-
-jobs:
-  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
