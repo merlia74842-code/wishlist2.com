@@ -8,6 +8,16 @@ on:
 
 jobs:
   build:
+    runs-on: ubuntuname: Build Offline APK
+
+on:
+  workflow_dispatch:
+  push:
+    tags:
+      - "v*"
+
+jobs:
+  build:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repo
@@ -22,7 +32,7 @@ jobs:
         uses: actions/setup-java@v4
         with:
           distribution: "temurin"
-          java-version: "17"
+          java-version: "21"
 
       - name: Prepare web assets
         run: |
