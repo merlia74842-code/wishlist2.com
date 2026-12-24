@@ -26,22 +26,33 @@ jobs:
 
       - name: Prepare web assets
         run: |
+          set -e
           mkdir -p web-bundle
-          cp index.html style.css app.js data.json manifest.json web-bundle/
-          [ -f sw.js ] && cp sw.js web-bundle/ || true
-          [ -f icon-192.png ] && cp icon-192.png web-bundle/ || true
-          [ -f icon-512.png ] && cp icon-512.png web-bundle/ || true
+          for f in index.html style.css app.js data.json manifest.json sw.js icon-192.png icon-512.png; do
+            if [ -f "$f" ]; then
+              cp "$f" web-bundle/
+            fi
+          done
+          ls -la web-bundle
 
       - name: Init Capacitor Android project
         run: |
+          set -e
           npm init -y
           npm install @capacitor/core @capacitor/cli @capacitor/android
-          npx cap init "Gajian Dulu" "com.jeyy.gajiandulu" --web-dir web-bundle
+          cat << 'EOF' > capacitor.config.json
+          {
+            "appId": "com.jeyy.gajiandulu",
+            "appName": "Gajian Dulu",
+            "webDir": "web-bundle"
+          }
+          EOF
           npx cap add android
           npx cap copy android
 
       - name: Build debug APK
         run: |
+          set -e
           cd android
           ./gradlew assembleDebug
 
